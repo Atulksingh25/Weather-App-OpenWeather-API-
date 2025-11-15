@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Weather App</h1>
+  <input type="text" id="city" placeholder="Enter city name">
+  <button onclick="getWeather()">Get Weather</button>
+  <h2 id="result"></h2>
+
+  <script>
+    async function getWeather() {
+      const city = document.getElementById('city').value;
+      const apiKey = "YOUR_API_KEY"; // 👈 apna OpenWeather API key yaha lagao
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        document.getElementById('result').textContent =
+          `🌤️ ${data.name}: ${data.main.temp}°C, ${data.weather[0].description}`;
+      } catch (err) {
+        document.getElementById('result').textContent = "City not found!";
+      }
+    }
+  </script>
+</body>
+</html>
